@@ -1,0 +1,925 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منيو مطعم بابا علي | لوران</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #141210;
+      --bg-card: #1f1c18;
+      --gold: #d4a338;
+      --gold-light: #f2c968;
+      --orange: #e67e22;
+      --text-main: #f8f5f0;
+      --text-muted: #b5ada3;
+      --border: #332e27;
+      --green: #25D366;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      padding-bottom: 95px;
+    }
+
+    /* الهيدر */
+    header {
+      background: linear-gradient(135deg, #241e16 0%, #141210 100%);
+      border-bottom: 2px solid var(--gold);
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .brand-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      letter-spacing: 0.5px;
+    }
+
+    .brand-slogan {
+      display: inline-block;
+      background-color: var(--gold);
+      color: #141210;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin: 8px 0;
+    }
+
+    .brand-info {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-top: 6px;
+    }
+
+    /* شريط البحث والتنقل */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(20, 18, 16, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--gold);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      white-space: nowrap;
+      padding: 7px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      background-color: var(--gold);
+      color: #141210;
+      border-color: var(--gold);
+    }
+
+    /* حاوية المنيو */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px 12px;
+    }
+
+    .category-section {
+      margin-bottom: 30px;
+    }
+
+    .category-banner {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      height: 92px;
+      display: flex;
+      align-items: center;
+    }
+
+    .category-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.42);
+      position: absolute;
+      inset: 0;
+    }
+
+    .category-title {
+      position: relative;
+      z-index: 2;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      border-right: 4px solid var(--gold);
+      padding-right: 12px;
+      margin-right: 14px;
+    }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .items-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .item-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .item-top {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .item-thumb {
+      width: 82px;
+      height: 82px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      background-color: #2a251f;
+    }
+
+    .item-details {
+      flex: 1;
+    }
+
+    .item-name {
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .item-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+      line-height: 1.45;
+    }
+
+    .variants-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .add-btn {
+      flex: 1;
+      min-width: 100px;
+      background-color: #2a251f;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: 0.2s;
+    }
+
+    .add-btn:active {
+      transform: scale(0.97);
+      background-color: var(--gold);
+      color: #141210;
+    }
+
+    /* شريط السلة السفلي */
+    .cart-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      max-width: 840px;
+      margin: 0 auto;
+      background: linear-gradient(90deg, var(--gold) 0%, #e0a82e 100%);
+      color: #141210;
+      padding: 13px 18px;
+      border-radius: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+      cursor: pointer;
+      z-index: 200;
+    }
+
+    .cart-bar.hidden {
+      display: none;
+    }
+
+    /* نافذة السلة وإتمام الطلب */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      z-index: 300;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-content {
+      background-color: var(--bg-card);
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      border-top: 2px solid var(--gold);
+      padding: 20px 16px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      background: #332e27;
+      border: none;
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--gold);
+      background: transparent;
+      color: var(--gold-light);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-top: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--gold-light);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-dark);
+      color: #fff;
+      font-size: 0.95rem;
+    }
+
+    .payment-box {
+      background-color: #26221c;
+      border: 1px dashed var(--gold);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .copy-btn {
+      background-color: var(--gold);
+      color: #141210;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      margin-right: 6px;
+    }
+
+    .whatsapp-submit {
+      width: 100%;
+      background-color: var(--green);
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-top: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 14px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-title">مطعم بابا علي</div>
+    <div class="brand-slogan">جميع الأصناف بالسمنة البلدي والجبنة الموزاريلا الطبيعي</div>
+    <div class="brand-info">
+      📍 13 ش دري – لوران (ناصية كاريت سيتي، متفرع من طريق الحرية أمام ش شعراوي)<br>
+      📞 التوصيل: 035762983 – 035743178 – 01224784232 – 01000961452
+    </div>
+  </header>
+
+  <div class="sticky-nav">
+    <input type="text" id="searchInput" class="search-box" placeholder="🔍 ابحث عن صنف (فطير، بيتزا، كريب، بروستد...)" oninput="renderMenu()">
+    <div class="tabs" id="categoryTabs"></div>
+  </div>
+
+  <div class="container" id="menuContainer"></div>
+
+  <footer>
+    الدفع متاح كاش أو إنستا باي / محفظة إلكترونية على رقم <strong>01151451784</strong><br>
+    واتساب الطلبات المباشر: <strong>01000961452</strong>
+  </footer>
+
+  <!-- شريط السلة -->
+  <div class="cart-bar hidden" id="cartBar" onclick="openCart()">
+    <span id="cartCountText">🛒 السلة (0)</span>
+    <span id="cartTotalText">0 ج.م | إتمام الطلب ⬅</span>
+  </div>
+
+  <!-- نافذة السلة -->
+  <div class="modal-overlay" id="cartModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>🛒 مراجعة طلبك</h3>
+        <button class="close-btn" onclick="closeCart()">✕</button>
+      </div>
+
+      <div id="cartItemsList"></div>
+
+      <div style="margin-top: 12px; font-size: 1.1rem; font-weight: 800; color: var(--gold-light); text-align: left;">
+        الإجمالي: <span id="modalTotal">0</span> ج.م
+      </div>
+
+      <div class="form-group">
+        <label>الاسم بالكامل *</label>
+        <input type="text" id="custName" class="form-input" placeholder="اكتب اسمك">
+      </div>
+
+      <div class="form-group">
+        <label>رقم الموبايل للتواصل *</label>
+        <input type="tel" id="custPhone" class="form-input" placeholder="01xxxxxxxxx">
+      </div>
+
+      <div class="form-group">
+        <label>العنوان بالتفصيل (المنطقة / الشارع / رقم العمارة والشقة) *</label>
+        <input type="text" id="custAddress" class="form-input" placeholder="مثال: لوران - شارع ... - عمارة ...">
+      </div>
+
+      <div class="form-group">
+        <label>طريقة الدفع</label>
+        <select id="paymentMethod" class="form-input" onchange="togglePaymentBox()">
+          <option value="كاش عند الاستلام">كاش عند الاستلام</option>
+          <option value="إنستا باي (InstaPay) - 01151451784">إنستا باي (InstaPay)</option>
+          <option value="محفظة إلكترونية - 01151451784">محفظة إلكترونية (فودافون / اتصالات / أورنج كاش)</option>
+        </select>
+
+        <div class="payment-box" id="digitalPaymentInfo" style="display: none;">
+          💳 للتحويل عبر <strong>إنستا باي (InstaPay)</strong> أو <strong>المحفظة الإلكترونية</strong> على الرقم:<br>
+          <strong style="font-size: 1.05rem; color: var(--gold-light);">01151451784</strong>
+          <button type="button" class="copy-btn" onclick="copyPayNumber()">نسخ الرقم</button><br>
+          <small style="color: var(--text-muted);">* يرجى إرفاق صورة إيصال التحويل (سكرين شوت) في رسالة الواتساب بعد الإرسال.</small>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>ملاحظات إضافية (اختياري)</label>
+        <input type="text" id="custNotes" class="form-input" placeholder="بدون بصل، زيادة صوص، إلخ...">
+      </div>
+
+      <button class="whatsapp-submit" onclick="sendWhatsAppOrder()">
+        📲 إرسال الطلب الآن على واتساب (01000961452)
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "201000961452";
+
+    // صور مناسبة لكل قسم وصنف (يمكنك استبدال أي رابط بصورة مطعمك الخاصة في أي وقت)
+    const IMAGES = {
+      feteerMeshaltet: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=600&q=80",
+      feteerSalty: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80",
+      feteerSweet: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=600&q=80",
+      pizza: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80",
+      pasta: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=600&q=80",
+      crepeSalty: "https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=600&q=80",
+      crepeSweet: "https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=600&q=80",
+      sandwich: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80",
+      broasted: "https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=600&q=80",
+      sides: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80",
+      drinks: "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=600&q=80"
+    };
+
+    const menuData = [
+      {
+        id: "feteer_meshaltet",
+        title: "فطير مشلتت (بالسمن البلدي)",
+        bannerImg: IMAGES.feteerMeshaltet,
+        defaultImg: IMAGES.feteerMeshaltet,
+        items: [
+          { name: "فطير مشلتت بالسمن البلدي", img: IMAGES.feteerMeshaltet, variants: [{ label: "وسط", price: 140 }, { label: "كبير", price: 165 }] }
+        ]
+      },
+      {
+        id: "feteer_salty",
+        title: "فطير حادق",
+        bannerImg: IMAGES.feteerSalty,
+        defaultImg: IMAGES.feteerSalty,
+        items: [
+          { name: "خضروات", variants: [{ label: "وسط", price: 105 }, { label: "كبير", price: 120 }] },
+          { name: "سجق", variants: [{ label: "وسط", price: 140 }, { label: "كبير", price: 215 }] },
+          { name: "لحم مفروم", variants: [{ label: "وسط", price: 140 }, { label: "كبير", price: 215 }] },
+          { name: "بسطرمة", variants: [{ label: "وسط", price: 155 }, { label: "كبير", price: 235 }] },
+          { name: "مشكل لحوم", desc: "سجق - بسطرمة - لحم مفروم", variants: [{ label: "وسط", price: 190 }, { label: "كبير", price: 255 }] },
+          { name: "رومي", variants: [{ label: "وسط", price: 115 }, { label: "كبير", price: 180 }] },
+          { name: "كيري", variants: [{ label: "وسط", price: 135 }, { label: "كبير", price: 205 }] },
+          { name: "مشكل جبن", desc: "موتزاريلا - رومي - كيري - لافاشكيري - شيدر", variants: [{ label: "وسط", price: 155 }, { label: "كبير", price: 235 }] },
+          { name: "سوسيس", variants: [{ label: "وسط", price: 115 }, { label: "كبير", price: 180 }] },
+          { name: "سلامي", variants: [{ label: "وسط", price: 140 }, { label: "كبير", price: 215 }] },
+          { name: "سوبر سوبريم", desc: "سلامي - بيف - مشروم", variants: [{ label: "وسط", price: 155 }, { label: "كبير", price: 235 }] },
+          { name: "دجاج", variants: [{ label: "وسط", price: 155 }, { label: "كبير", price: 235 }] },
+          { name: "دجاج كرسبي", variants: [{ label: "وسط", price: 155 }, { label: "كبير", price: 235 }] },
+          { name: "مشكل دجاج", desc: "شرائح بانيه - شيش - شاورما", variants: [{ label: "وسط", price: 175 }] },
+          { name: "تونة", variants: [{ label: "وسط", price: 190 }] },
+          { name: "جمبري", variants: [{ label: "وسط", price: 255 }, { label: "كبير", price: 370 }] }
+        ]
+      },
+      {
+        id: "feteer_sweet",
+        title: "فطير حلو",
+        bannerImg: IMAGES.feteerSweet,
+        defaultImg: IMAGES.feteerSweet,
+        items: [
+          { name: "سادة", variants: [{ label: "فطيرة", price: 45 }] },
+          { name: "كاستر", variants: [{ label: "فطيرة", price: 50 }] },
+          { name: "بغاشة جوز هند", variants: [{ label: "فطيرة", price: 70 }] },
+          { name: "ملوكي زبيب وجوز هند", variants: [{ label: "فطيرة", price: 105 }] },
+          { name: "بوريو", variants: [{ label: "فطيرة", price: 80 }] },
+          { name: "هوهوز", variants: [{ label: "فطيرة", price: 80 }] },
+          { name: "قشطة وعسل", variants: [{ label: "فطيرة", price: 135 }] },
+          { name: "شيكولاتة", variants: [{ label: "فطيرة", price: 105 }] },
+          { name: "شيكولاتة مكسرات", variants: [{ label: "فطيرة", price: 135 }] },
+          { name: "بلاك فورست", desc: "نص شيكولاتة - نص مكسرات", variants: [{ label: "فطيرة", price: 145 }] },
+          { name: "كهرمانة مكسرات", desc: "كاستر - زبيب - جوز هند - قشطة - عسل - سمنة - لبن - كيري", variants: [{ label: "فطيرة", price: 175 }] },
+          { name: "بابا علي حلو", desc: "كاستر - موز - قشطة - عسل - سكر - لبن - سمنة - كيري - شيكولاتة - مكسرات", variants: [{ label: "فطيرة", price: 215 }] }
+        ]
+      },
+      {
+        id: "pizza",
+        title: "البيتزا",
+        bannerImg: IMAGES.pizza,
+        defaultImg: IMAGES.pizza,
+        items: [
+          { name: "مارجريتا", variants: [{ label: "وسط", price: 105 }, { label: "كبير", price: 145 }] },
+          { name: "مشروم", variants: [{ label: "وسط", price: 130 }, { label: "كبير", price: 180 }] },
+          { name: "سدق", variants: [{ label: "وسط", price: 140 }, { label: "كبير", price: 190 }] },
+          { name: "لحم مفروم", variants: [{ label: "وسط", price: 140 }, { label: "كبير", price: 190 }] },
+          { name: "بسطرمة", variants: [{ label: "وسط", price: 155 }, { label: "كبير", price: 215 }] },
+          { name: "مشكل لحوم", desc: "سدق - بسطرمة - لحم مفروم", variants: [{ label: "وسط", price: 175 }, { label: "كبير", price: 225 }] },
+          { name: "مشكل جبن", desc: "موتزاريلا - رومي - كيري - لافاشكيري - شيدر", variants: [{ label: "وسط", price: 150 }, { label: "كبير", price: 210 }] },
+          { name: "سوسيس", variants: [{ label: "وسط", price: 115 }, { label: "كبير", price: 170 }] },
+          { name: "سلامي", variants: [{ label: "وسط", price: 140 }, { label: "كبير", price: 190 }] },
+          { name: "سوبر سوبريم", desc: "سلامي - بيف - مشروم", variants: [{ label: "وسط", price: 155 }, { label: "كبير", price: 200 }] },
+          { name: "دجاج", variants: [{ label: "وسط", price: 155 }, { label: "كبير", price: 200 }] },
+          { name: "دجاج كرسبي", variants: [{ label: "وسط", price: 155 }, { label: "كبير", price: 200 }] },
+          { name: "مشكل دجاج", desc: "شرائح بانيه - شيش - شاورما", variants: [{ label: "وسط", price: 170 }] },
+          { name: "تونة", variants: [{ label: "وسط", price: 190 }] },
+          { name: "جمبري", variants: [{ label: "وسط", price: 255 }, { label: "كبير", price: 300 }] },
+          { name: "ستافت كراست (حشو الأطراف)", variants: [{ label: "إضافة", price: 60 }] }
+        ]
+      },
+      {
+        id: "pasta",
+        title: "المكرونات",
+        bannerImg: IMAGES.pasta,
+        defaultImg: IMAGES.pasta,
+        items: [
+          { name: "مكرونة خضار", variants: [{ label: "وسط", price: 60 }, { label: "كبير", price: 80 }] },
+          { name: "مكرونة مشروم", variants: [{ label: "وسط", price: 75 }, { label: "كبير", price: 100 }] },
+          { name: "مكرونة سجق", variants: [{ label: "وسط", price: 85 }, { label: "كبير", price: 110 }] },
+          { name: "مكرونة مفروم", variants: [{ label: "وسط", price: 85 }, { label: "كبير", price: 110 }] },
+          { name: "مكرونة بسطرمة", variants: [{ label: "وسط", price: 100 }, { label: "كبير", price: 130 }] },
+          { name: "مكرونة مشكل لحوم", desc: "سدق - بسطرمة - لحم مفروم", variants: [{ label: "كبير", price: 135 }] },
+          { name: "مكرونة مشكل جبن", desc: "موتزاريلا - رومي - كيري - لافاشكيري - شيدر", variants: [{ label: "وسط", price: 100 }, { label: "كبير", price: 130 }] },
+          { name: "مكرونة سوسيس", variants: [{ label: "وسط", price: 75 }, { label: "كبير", price: 100 }] },
+          { name: "مكرونة دجاج", variants: [{ label: "وسط", price: 100 }, { label: "كبير", price: 130 }] },
+          { name: "نجرسكو", desc: "دجاج - مشروم", variants: [{ label: "وسط", price: 105 }, { label: "كبير", price: 140 }] },
+          { name: "مكرونة دجاج كرسبي", variants: [{ label: "وسط", price: 105 }, { label: "كبير", price: 140 }] },
+          { name: "مكرونة جمبري", variants: [{ label: "وسط", price: 135 }, { label: "كبير", price: 185 }] }
+        ]
+      },
+      {
+        id: "crepe",
+        title: "كريب حادق وحلو",
+        bannerImg: IMAGES.crepeSalty,
+        defaultImg: IMAGES.crepeSalty,
+        items: [
+          { name: "كريب بطاطس", variants: [{ label: "حادق", price: 90 }] },
+          { name: "كريب موتزاريلا", variants: [{ label: "حادق", price: 100 }] },
+          { name: "كريب مشكل جبن", desc: "موتزاريلا - رومي - كيري - لافاشكيري - شيدر", variants: [{ label: "حادق", price: 115 }] },
+          { name: "كريب سجق", variants: [{ label: "حادق", price: 115 }] },
+          { name: "كريب بسطرمة", variants: [{ label: "حادق", price: 120 }] },
+          { name: "كريب مشكل لحوم", desc: "سدق - بسطرمة - لحم مفروم", variants: [{ label: "حادق", price: 140 }] },
+          { name: "كريب برجر لحم / فراخ", variants: [{ label: "لحم", price: 110 }, { label: "فراخ", price: 110 }] },
+          { name: "كريب سوسيس", variants: [{ label: "حادق", price: 105 }] },
+          { name: "كريب ستريس بارد / زنجر", variants: [{ label: "بارد", price: 130 }, { label: "زنجر حار", price: 130 }] },
+          { name: "كريب فراخ بانيه", variants: [{ label: "حادق", price: 130 }] },
+          { name: "كريب شيش طاووق", variants: [{ label: "حادق", price: 130 }] },
+          { name: "كريب شاورما فراخ", variants: [{ label: "حادق", price: 130 }] },
+          { name: "كريب ميكس تشيكن", desc: "شرائح بانيه - شيش - شاورما", variants: [{ label: "حادق", price: 140 }] },
+          { name: "كريب جمبري مقلي", variants: [{ label: "حادق", price: 155 }] },
+          { name: "كريب شيكولاتة (حلو)", img: IMAGES.crepeSweet, variants: [{ label: "حلو", price: 55 }] },
+          { name: "كريب شيكولاتة بندق (حلو)", img: IMAGES.crepeSweet, variants: [{ label: "حلو", price: 80 }] }
+        ]
+      },
+      {
+        id: "feteer_witch",
+        title: "فطير ويتش",
+        bannerImg: IMAGES.feteerSalty,
+        defaultImg: IMAGES.feteerSalty,
+        items: [
+          { name: "فطير ويتش موتزاريلا", variants: [{ label: "سندوتش", price: 80 }] },
+          { name: "فطير ويتش بطاطس", variants: [{ label: "سندوتش", price: 80 }] },
+          { name: "فطير ويتش سوسيس", variants: [{ label: "سندوتش", price: 85 }] },
+          { name: "فطير ويتش سجق", variants: [{ label: "سندوتش", price: 105 }] },
+          { name: "فطير ويتش لحم مفروم", variants: [{ label: "سندوتش", price: 105 }] },
+          { name: "فطير ويتش بسطرمة", variants: [{ label: "سندوتش", price: 120 }] },
+          { name: "فطير ويتش فراخ", variants: [{ label: "سندوتش", price: 110 }] },
+          { name: "فطير ويتش مشكل لحوم", desc: "سجق - بسطرمة - لحم مفروم", variants: [{ label: "سندوتش", price: 130 }] },
+          { name: "فطير ويتش مشكل جبن", desc: "موتزاريلا - رومي - كيري - لافاشكيري - شيدر", variants: [{ label: "سندوتش", price: 120 }] },
+          { name: "فطير ويتش ستريس بارد / حار", variants: [{ label: "بارد", price: 110 }, { label: "حار", price: 110 }] }
+        ]
+      },
+      {
+        id: "sandwiches",
+        title: "السندوتشات (سوري / بيتي بان)",
+        bannerImg: IMAGES.sandwich,
+        defaultImg: IMAGES.sandwich,
+        items: [
+          { name: "بطاطس مايونيز", variants: [{ label: "سوري", price: 45 }, { label: "بيتي بان", price: 45 }] },
+          { name: "بطاطس موتزاريلا", variants: [{ label: "سوري", price: 60 }, { label: "بيتي بان", price: 60 }] },
+          { name: "شيدر مقلية", variants: [{ label: "سوري", price: 50 }, { label: "بيتي بان", price: 50 }] },
+          { name: "بيض أومليت كيزر", variants: [{ label: "كيزر", price: 35 }] },
+          { name: "برجر لحم / فراخ", variants: [{ label: "لحم", price: 40 }, { label: "فراخ", price: 40 }] },
+          { name: "سجق جريل", variants: [{ label: "سوري", price: 60 }, { label: "بيتي بان", price: 65 }] },
+          { name: "سجق إسكندراني", variants: [{ label: "سوري", price: 60 }, { label: "بيتي بان", price: 65 }] },
+          { name: "سجق ميكسيكانو حار", variants: [{ label: "سوري", price: 70 }, { label: "بيتي بان", price: 75 }] },
+          { name: "كفتة مشوية", variants: [{ label: "سوري", price: 65 }, { label: "بيتي بان", price: 75 }] },
+          { name: "سوسيس", variants: [{ label: "سوري", price: 60 }, { label: "بيتي بان", price: 65 }] },
+          { name: "بانيه", variants: [{ label: "سوري", price: 75 }, { label: "بيتي بان", price: 80 }] },
+          { name: "شيش طاووق", variants: [{ label: "سوري", price: 75 }, { label: "بيتي بان", price: 80 }] },
+          { name: "شاورما فراخ", variants: [{ label: "سوري", price: 75 }, { label: "بيتي بان", price: 80 }] },
+          { name: "ستريس بارد / حار", variants: [{ label: "سوري", price: 75 }, { label: "بيتي بان", price: 80 }] },
+          { name: "جمبري مقلي", variants: [{ label: "سوري", price: 105 }, { label: "بيتي بان", price: 110 }] }
+        ]
+      },
+      {
+        id: "broasted_chicken",
+        title: "البروستد والتشيكن والفتة",
+        bannerImg: IMAGES.broasted,
+        defaultImg: IMAGES.broasted,
+        items: [
+          { name: "سناك بروستد", desc: "2 ق بروستد + ثومية + خبز + بطاطس", variants: [{ label: "وجبة", price: 135 }] },
+          { name: "دبل بروستد", desc: "4 ق بروستد + بطاطس + ثومية أو كولسلو + 2 خبز", variants: [{ label: "وجبة", price: 230 }] },
+          { name: "سرفيت بروستد", desc: "8 ق بروستد + بطاطس فاميلي + ثومية + كولسلو + 4 خبز", variants: [{ label: "وجبة", price: 425 }] },
+          { name: "سوبر فاميلي بروستد", desc: "12 ق بروستد + بطاطس فاميلي + ثومية + كولسلو + 6 خبز", variants: [{ label: "وجبة", price: 575 }] },
+          { name: "سناك استربس", desc: "3 ق استربس + بطاطس + كاتشب + ثومية + 1 خبز", variants: [{ label: "وجبة", price: 135 }] },
+          { name: "دينر استربس", desc: "5 ق استربس + بطاطس + كولسلو + ثومية + 2 خبز", variants: [{ label: "وجبة", price: 175 }] },
+          { name: "فتة كريسبي", desc: "أرز - عيش محمص - استربس (رانش أو باربيكيو)", variants: [{ label: "رانش", price: 125 }, { label: "باربيكيو", price: 125 }] },
+          { name: "تشيكن رانش", desc: "عيش بريوش - صدور فراخ - كابوتشي - خيار مخلل - صوص رانش", img: IMAGES.sandwich, variants: [{ label: "سندوتش", price: 100 }] },
+          { name: "تشيكن راب", desc: "عيش تورتيلا - 2 قطعة استربس + كابوتشي + صوص شيدر", img: IMAGES.sandwich, variants: [{ label: "سندوتش", price: 95 }] },
+          { name: "تشيكن باربيكيو", desc: "عيش بريوش - صدور فراخ - كابوتشي - خيار مخلل - صوص باربيكيو", img: IMAGES.sandwich, variants: [{ label: "سندوتش", price: 100 }] },
+          { name: "تشيكن تشيزي فرايز", desc: "بوم فريت - استربس - صوص شيدر", img: IMAGES.sides, variants: [{ label: "وسط", price: 75 }, { label: "كبير", price: 110 }] },
+          { name: "ريزو", variants: [{ label: "طبق", price: 75 }] },
+          { name: "تشيكن وينجز 6 قطع", variants: [{ label: "صوص باربيكيو", price: 75 }, { label: "صوص بافلو", price: 85 }] }
+        ]
+      },
+      {
+        id: "sides_addons",
+        title: "المقبلات والسلطات والإضافات والمشروبات",
+        bannerImg: IMAGES.sides,
+        defaultImg: IMAGES.sides,
+        items: [
+          { name: "باكيت بطاطس", variants: [{ label: "باكيت", price: 40 }] },
+          { name: "بطاطس (مقبلات)", variants: [{ label: "طبق", price: 35 }] },
+          { name: "بطاطس بصوص", desc: "جبنة - رانش - سويت تشيلي", variants: [{ label: "طبق", price: 50 }] },
+          { name: "بوب كورن", desc: "8 قطع - صوص هاني ماسترد", img: IMAGES.broasted, variants: [{ label: "طبق", price: 90 }] },
+          { name: "موتزاريلا ستيك", desc: "3 قطع", variants: [{ label: "طبق", price: 75 }] },
+          { name: "مخلل / طماطم متبلة", variants: [{ label: "طبق", price: 15 }] },
+          { name: "طحينة / سلطة خضراء / كول سلو", variants: [{ label: "طحينة", price: 15 }, { label: "خضراء", price: 15 }, { label: "كول سلو", price: 15 }] },
+          { name: "إضافة أرز بسمتي (مع وجبات البروستد)", variants: [{ label: "إضافة", price: 30 }] },
+          { name: "إضافات البروستد", variants: [{ label: "قطعة بروستد", price: 50 }, { label: "قطعة استربس", price: 35 }, { label: "أرز", price: 35 }] },
+          { name: "صوصات وإضافات جانبية", variants: [{ label: "ثومية / كايزر", price: 5 }, { label: "كول سلو", price: 10 }, { label: "باربيكيو / شيدر", price: 20 }, { label: "سويت تشيلي / رانش", price: 25 }] },
+          { name: "إضافات البيتزا والفطير", img: IMAGES.pizza, variants: [{ label: "موتزاريلا", price: 30 }, { label: "كيري", price: 40 }, { label: "مشروم", price: 25 }, { label: "لحوم", price: 40 }, { label: "جمبري", price: 60 }, { label: "وش بيتزا", price: 40 }] },
+          { name: "إضافات الفطير الحلو", img: IMAGES.feteerSweet, variants: [{ label: "عسل / فواكه (موز)", price: 20 }, { label: "قشطة - مكسرات", price: 40 }, { label: "شيكولاتة", price: 25 }] },
+          { name: "المشروبات", img: IMAGES.drinks, variants: [{ label: "كانز", price: 20 }, { label: "مياه غازية 1 لتر", price: 35 }] }
+        ]
+      }
+    ];
+
+    let activeCategory = "all";
+    let cart = [];
+
+    function renderTabs() {
+      const tabsContainer = document.getElementById("categoryTabs");
+      let html = `<button class="tab-btn ${activeCategory === 'all' ? 'active' : ''}" onclick="setCategory('all')">الكل</button>`;
+      menuData.forEach(cat => {
+        html += `<button class="tab-btn ${activeCategory === cat.id ? 'active' : ''}" onclick="setCategory('${cat.id}')">${cat.title}</button>`;
+      });
+      tabsContainer.innerHTML = html;
+    }
+
+    function setCategory(catId) {
+      activeCategory = catId;
+      renderTabs();
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const container = document.getElementById("menuContainer");
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      let html = "";
+
+      menuData.forEach(cat => {
+        if (activeCategory !== "all" && activeCategory !== cat.id) return;
+
+        const filteredItems = cat.items.filter(item =>
+          item.name.toLowerCase().includes(query) ||
+          (item.desc && item.desc.toLowerCase().includes(query))
+        );
+
+        if (filteredItems.length === 0) return;
+
+        html += `<div class="category-section">
+          <div class="category-banner">
+            <img src="${cat.bannerImg}" alt="${cat.title}" onerror="this.style.display='none'">
+            <div class="category-title">${cat.title}</div>
+          </div>
+          <div class="items-grid">`;
+
+        filteredItems.forEach(item => {
+          const itemImg = item.img || cat.defaultImg;
+          html += `<div class="item-card">
+            <div class="item-top">
+              <img class="item-thumb" src="${itemImg}" alt="${item.name}" onerror="this.style.display='none'">
+              <div class="item-details">
+                <div class="item-name">${item.name}</div>
+                ${item.desc ? `<div class="item-desc">${item.desc}</div>` : ""}
+              </div>
+            </div>
+            <div class="variants-row">
+              ${item.variants.map(v => `
+                <button class="add-btn" onclick="addToCart('${item.name.replace(/'/g, "\\'")}', '${v.label}', ${v.price})">
+                  <span>+ ${v.label}</span>
+                  <span>${v.price} ج</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>`;
+        });
+
+        html += `</div></div>`;
+      });
+
+      container.innerHTML = html || `<p style="text-align:center; color:var(--text-muted); margin-top:30px;">لا توجد نتائج مطابقة لبحثك.</p>`;
+    }
+
+    function addToCart(name, variant, price) {
+      const key = `${name} (${variant})`;
+      const existing = cart.find(i => i.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ key, name, variant, price, qty: 1 });
+      }
+      updateCartUI();
+    }
+
+    function changeQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+      renderCartModal();
+    }
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      const cartBar = document.getElementById("cartBar");
+      if (totalQty === 0) {
+        cartBar.classList.add("hidden");
+        closeCart();
+      } else {
+        cartBar.classList.remove("hidden");
+        document.getElementById("cartCountText").textContent = `🛒 السلة (${totalQty})`;
+        document.getElementById("cartTotalText").textContent = `${totalPrice} ج.م | إتمام الطلب ⬅`;
+      }
+    }
+
+    function openCart() {
+      renderCartModal();
+      document.getElementById("cartModal").classList.add("open");
+    }
+
+    function closeCart() {
+      document.getElementById("cartModal").classList.remove("open");
+    }
+
+    function renderCartModal() {
+      const list = document.getElementById("cartItemsList");
+      let total = 0;
+
+      if (cart.length === 0) {
+        list.innerHTML = "<p>السلة فارغة.</p>";
+        document.getElementById("modalTotal").textContent = "0";
+        return;
+      }
+
+      list.innerHTML = cart.map((item, idx) => {
+        const sub = item.price * item.qty;
+        total += sub;
+        return `
+          <div class="cart-item">
+            <div>
+              <strong>${item.name}</strong> <small style="color:var(--gold-light)">(${item.variant})</small><br>
+              <small style="color:var(--text-muted)">${item.price} × ${item.qty} = ${sub} ج.م</small>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("modalTotal").textContent = total;
+    }
+
+    function togglePaymentBox() {
+      const method = document.getElementById("paymentMethod").value;
+      const box = document.getElementById("digitalPaymentInfo");
+      box.style.display = method.includes("01151451784") ? "block" : "none";
+    }
+
+    function copyPayNumber() {
+      navigator.clipboard.writeText("01151451784");
+      alert("تم نسخ الرقم: 01151451784");
+    }
+
+    function sendWhatsAppOrder() {
+      if (cart.length === 0) return;
+
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+      const payment = document.getElementById("paymentMethod").value;
+      const notes = document.getElementById("custNotes").value.trim();
+
+      if (!name || !phone || !address) {
+        alert("من فضلك أدخل الاسم ورقم الموبايل والعنوان لإتمام الطلب.");
+        return;
+      }
+
+      let total = 0;
+      let orderLines = cart.map((item, i) => {
+        const sub = item.price * item.qty;
+        total += sub;
+        return `${i + 1}. ${item.name} (${item.variant}) × ${item.qty} = ${sub} ج.م`;
+      }).join("\n");
+
+      let message = `*طلب جديد من منيو بابا علي الإلكتروني* 🍽️\n\n`;
+      message += `*الأصناف المطلوبة:*\n${orderLines}\n\n`;
+      message += `*الإجمالي:* ${total} ج.م\n`;
+      message += `*طريقة الدفع:* ${payment}\n`;
+      message += `------------------\n`;
+      message += `*الاسم:* ${name}\n`;
+      message += `*الموبايل:* ${phone}\n`;
+      message += `*العنوان:* ${address}\n`;
+      if (notes) message += `*ملاحظات:* ${notes}\n`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+    }
+
+    renderTabs();
+    renderMenu();
+  </script>
+</body>
+</html>
