@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -17,6 +16,7 @@
       --text-muted: #b5ada3;
       --border: #332e27;
       --green: #25D366;
+      --red: #e74c3c;
     }
 
     * {
@@ -30,6 +30,155 @@
       background-color: var(--bg-dark);
       color: var(--text-main);
       padding-bottom: 95px;
+    }
+
+    /* شريط الدخول للداش بورد في بداية الصفحة */
+    .admin-top-strip {
+      background-color: #0d0c0a;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+
+    .admin-trigger-btn {
+      background-color: #26221c;
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+
+    /* لوحة التحكم (الداش بورد) في بداية الصفحة */
+    .dashboard-panel {
+      display: none;
+      background-color: #181512;
+      border-bottom: 2px solid var(--gold);
+      padding: 16px 14px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .dashboard-panel.open {
+      display: block;
+    }
+
+    .dash-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dash-header h2 {
+      color: var(--gold-light);
+      font-size: 1.15rem;
+    }
+
+    .dash-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .dash-btn {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn-save { background-color: var(--gold); color: #141210; }
+    .btn-export { background-color: #2980b9; color: #fff; }
+    .btn-reset { background-color: #332e27; color: #fff; }
+    .btn-close-dash { background-color: var(--red); color: #fff; }
+
+    .dash-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .dash-tab {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .dash-tab.active {
+      background: var(--gold);
+      color: #141210;
+    }
+
+    .dash-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .dash-item-row {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+
+    .dash-item-row:last-child {
+      border-bottom: none;
+    }
+
+    .dash-input {
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      width: 100%;
+    }
+
+    .dash-price-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .dash-variant-box {
+      background: #141210;
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+    }
+
+    .dash-variant-box input {
+      width: 65px;
+      background: #26221c;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 4px 6px;
+      border-radius: 5px;
+      font-weight: 700;
+      text-align: center;
     }
 
     /* الهيدر */
@@ -229,12 +378,12 @@
     }
 
     .add-btn {
-      flex: 1;
-      min-width: 100px;
+      flex: 1 1 45%;
+      min-width: 125px;
       background-color: #2a251f;
       border: 1px solid var(--gold);
       color: var(--gold-light);
-      padding: 7px 10px;
+      padding: 8px 10px;
       border-radius: 8px;
       font-size: 0.85rem;
       font-weight: 700;
@@ -242,6 +391,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
       transition: 0.2s;
     }
 
@@ -422,6 +572,34 @@
 </head>
 <body>
 
+  <!-- شريط الإدارة في بداية الصفحة -->
+  <div class="admin-top-strip">
+    <span style="color: var(--text-muted);">أهلاً بك في منيو بابا علي</span>
+    <button class="admin-trigger-btn" onclick="openDashboard()">⚙️ إدارة المنيو (للمالك)</button>
+  </div>
+
+  <!-- لوحة التحكم (الداش بورد) في بداية الصفحة -->
+  <div class="dashboard-panel" id="dashboardPanel">
+    <div class="dash-header">
+      <h2>⚙️ لوحة تحكم منيو بابا علي</h2>
+      <button class="dash-btn btn-close-dash" onclick="closeDashboard()">إغلاق ✕</button>
+    </div>
+
+    <div class="dash-actions">
+      <button class="dash-btn btn-save" onclick="saveDashboardChanges()">💾 حفظ التعديلات على جهازي</button>
+      <button class="dash-btn btn-export" onclick="copyUpdatedDataForGitHub()">📋 نسخ بيانات التعديل لـ GitHub</button>
+      <button class="dash-btn btn-reset" onclick="resetDashboardData()">🔄 استعادة الأسعار الأصلية</button>
+    </div>
+
+    <div class="dash-tabs">
+      <button class="dash-tab active" id="tabBtnPrices" onclick="switchDashTab('prices')">تعديل الأسعار والأصناف</button>
+      <button class="dash-tab" id="tabBtnImages" onclick="switchDashTab('images')">تعديل صور الأقسام</button>
+    </div>
+
+    <div id="dashPricesView"></div>
+    <div id="dashImagesView" style="display:none;"></div>
+  </div>
+
   <header>
     <div class="brand-title">مطعم بابا علي</div>
     <div class="brand-slogan">جميع الأصناف بالسمنة البلدي والجبنة الموزاريلا الطبيعي</div>
@@ -506,233 +684,331 @@
   </div>
 
   <script>
+    const ADMIN_PIN = "1234"; // كلمة مرور الداش بورد (يمكنك تغييرها)
     const WHATSAPP_NUMBER = "201000961452";
+    const STORAGE_KEY = "baba_ali_menu_v2";
 
-    // صور مناسبة لكل قسم وصنف (يمكنك استبدال أي رابط بصورة مطعمك الخاصة في أي وقت)
-    const IMAGES = {
+    const DEFAULT_IMAGES = {
       feteerMeshaltet: "https://i.ibb.co/zHV1jtbc/IMG-5480.jpg",
       feteerSalty: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80",
       feteerSweet: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=600&q=80",
-      pizza: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80",
+      pizza: "https://images.pexels.com/photos/30554816/pexels-photo-30554816.jpeg",
       pasta: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=600&q=80",
       crepeSalty: "https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=600&q=80",
       crepeSweet: "https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=600&q=80",
       sandwich: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80",
       broasted: "https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=600&q=80",
       sides: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80",
-      drinks: "https://images.pexels.com/photos/30554816/pexels-photo-30554816.jpeg"
+      drinks: "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=600&q=80"
     };
 
-    const menuData = [
+    let IMAGES = JSON.parse(localStorage.getItem(STORAGE_KEY + "_images")) || { ...DEFAULT_IMAGES };
+
+    const DEFAULT_MENU_DATA = [
       {
         id: "feteer_meshaltet",
         title: "فطير مشلتت (بالسمن البلدي)",
-        bannerImg: IMAGES.feteerMeshaltet,
-        defaultImg: IMAGES.feteerMeshaltet,
+        imgKey: "feteerMeshaltet",
         items: [
-          { name: "فطير مشلتت بالسمن البلدي", img: IMAGES.feteerMeshaltet, variants: [{ label: "وسط", price: 140 }, { label: "كبير", price: 165 }] }
+          { name: "فطير مشلتت بالسمن البلدي", available: true, variants: [{ label: "وسط", price: 140 }, { label: "كبير", price: 165 }] }
         ]
       },
       {
         id: "feteer_salty",
         title: "فطير حادق",
-        bannerImg: IMAGES.feteerSalty,
-        defaultImg: IMAGES.feteerSalty,
+        imgKey: "feteerSalty",
         items: [
-          { name: "خضروات", variants: [{ label: "وسط", price: 105 }, { label: "كبير", price: 120 }] },
-          { name: "سجق", variants: [{ label: "وسط", price: 140 }, { label: "كبير", price: 215 }] },
-          { name: "لحم مفروم", variants: [{ label: "وسط", price: 140 }, { label: "كبير", price: 215 }] },
-          { name: "بسطرمة", variants: [{ label: "وسط", price: 155 }, { label: "كبير", price: 235 }] },
-          { name: "مشكل لحوم", desc: "سجق - بسطرمة - لحم مفروم", variants: [{ label: "وسط", price: 190 }, { label: "كبير", price: 255 }] },
-          { name: "رومي", variants: [{ label: "وسط", price: 115 }, { label: "كبير", price: 180 }] },
-          { name: "كيري", variants: [{ label: "وسط", price: 135 }, { label: "كبير", price: 205 }] },
-          { name: "مشكل جبن", desc: "موتزاريلا - رومي - كيري - لافاشكيري - شيدر", variants: [{ label: "وسط", price: 155 }, { label: "كبير", price: 235 }] },
-          { name: "سوسيس", variants: [{ label: "وسط", price: 115 }, { label: "كبير", price: 180 }] },
-          { name: "سلامي", variants: [{ label: "وسط", price: 140 }, { label: "كبير", price: 215 }] },
-          { name: "سوبر سوبريم", desc: "سلامي - بيف - مشروم", variants: [{ label: "وسط", price: 155 }, { label: "كبير", price: 235 }] },
-          { name: "دجاج", variants: [{ label: "وسط", price: 155 }, { label: "كبير", price: 235 }] },
-          { name: "دجاج كرسبي", variants: [{ label: "وسط", price: 155 }, { label: "كبير", price: 235 }] },
-          { name: "مشكل دجاج", desc: "شرائح بانيه - شيش - شاورما", variants: [{ label: "وسط", price: 175 }] },
-          { name: "تونة", variants: [{ label: "وسط", price: 190 }] },
-          { name: "جمبري", variants: [{ label: "وسط", price: 255 }, { label: "كبير", price: 370 }] }
+          { name: "خضروات", available: true, variants: [{ label: "وسط", price: 105 }, { label: "كبير", price: 120 }] },
+          { name: "سجق", available: true, variants: [{ label: "وسط", price: 140 }, { label: "كبير", price: 215 }] },
+          { name: "لحم مفروم", available: true, variants: [{ label: "وسط", price: 140 }, { label: "كبير", price: 215 }] },
+          { name: "بسطرمة", available: true, variants: [{ label: "وسط", price: 155 }, { label: "كبير", price: 235 }] },
+          { name: "مشكل لحوم", desc: "سجق - بسطرمة - لحم مفروم", available: true, variants: [{ label: "وسط", price: 190 }, { label: "كبير", price: 255 }] },
+          { name: "رومي", available: true, variants: [{ label: "وسط", price: 115 }, { label: "كبير", price: 180 }] },
+          { name: "كيري", available: true, variants: [{ label: "وسط", price: 135 }, { label: "كبير", price: 205 }] },
+          { name: "مشكل جبن", desc: "موتزاريلا - رومي - كيري - لافاشكيري - شيدر", available: true, variants: [{ label: "وسط", price: 155 }, { label: "كبير", price: 235 }] },
+          { name: "سوسيس", available: true, variants: [{ label: "وسط", price: 115 }, { label: "كبير", price: 180 }] },
+          { name: "سلامي", available: true, variants: [{ label: "وسط", price: 140 }, { label: "كبير", price: 215 }] },
+          { name: "سوبر سوبريم", desc: "سلامي - بيف - مشروم", available: true, variants: [{ label: "وسط", price: 155 }, { label: "كبير", price: 235 }] },
+          { name: "دجاج", available: true, variants: [{ label: "وسط", price: 155 }, { label: "كبير", price: 235 }] },
+          { name: "دجاج كرسبي", available: true, variants: [{ label: "وسط", price: 155 }, { label: "كبير", price: 235 }] },
+          { name: "مشكل دجاج", desc: "شرائح بانيه - شيش - شاورما", available: true, variants: [{ label: "وسط", price: 175 }] },
+          { name: "تونة", available: true, variants: [{ label: "وسط", price: 190 }] },
+          { name: "جمبري", available: true, variants: [{ label: "وسط", price: 255 }, { label: "كبير", price: 370 }] }
         ]
       },
       {
         id: "feteer_sweet",
         title: "فطير حلو",
-        bannerImg: IMAGES.feteerSweet,
-        defaultImg: IMAGES.feteerSweet,
+        imgKey: "feteerSweet",
         items: [
-          { name: "سادة", variants: [{ label: "فطيرة", price: 45 }] },
-          { name: "كاستر", variants: [{ label: "فطيرة", price: 50 }] },
-          { name: "بغاشة جوز هند", variants: [{ label: "فطيرة", price: 70 }] },
-          { name: "ملوكي زبيب وجوز هند", variants: [{ label: "فطيرة", price: 105 }] },
-          { name: "بوريو", variants: [{ label: "فطيرة", price: 80 }] },
-          { name: "هوهوز", variants: [{ label: "فطيرة", price: 80 }] },
-          { name: "قشطة وعسل", variants: [{ label: "فطيرة", price: 135 }] },
-          { name: "شيكولاتة", variants: [{ label: "فطيرة", price: 105 }] },
-          { name: "شيكولاتة مكسرات", variants: [{ label: "فطيرة", price: 135 }] },
-          { name: "بلاك فورست", desc: "نص شيكولاتة - نص مكسرات", variants: [{ label: "فطيرة", price: 145 }] },
-          { name: "كهرمانة مكسرات", desc: "كاستر - زبيب - جوز هند - قشطة - عسل - سمنة - لبن - كيري", variants: [{ label: "فطيرة", price: 175 }] },
-          { name: "بابا علي حلو", desc: "كاستر - موز - قشطة - عسل - سكر - لبن - سمنة - كيري - شيكولاتة - مكسرات", variants: [{ label: "فطيرة", price: 215 }] }
+          { name: "سادة", available: true, variants: [{ label: "فطيرة", price: 45 }] },
+          { name: "كاستر", available: true, variants: [{ label: "فطيرة", price: 50 }] },
+          { name: "بغاشة جوز هند", available: true, variants: [{ label: "فطيرة", price: 70 }] },
+          { name: "ملوكي زبيب وجوز هند", available: true, variants: [{ label: "فطيرة", price: 105 }] },
+          { name: "بوريو", available: true, variants: [{ label: "فطيرة", price: 80 }] },
+          { name: "هوهوز", available: true, variants: [{ label: "فطيرة", price: 80 }] },
+          { name: "قشطة وعسل", available: true, variants: [{ label: "فطيرة", price: 135 }] },
+          { name: "شيكولاتة", available: true, variants: [{ label: "فطيرة", price: 105 }] },
+          { name: "شيكولاتة مكسرات", available: true, variants: [{ label: "فطيرة", price: 135 }] },
+          { name: "بلاك فورست", desc: "نص شيكولاتة - نص مكسرات", available: true, variants: [{ label: "فطيرة", price: 145 }] },
+          { name: "كهرمانة مكسرات", desc: "كاستر - زبيب - جوز هند - قشطة - عسل - سمنة - لبن - كيري", available: true, variants: [{ label: "فطيرة", price: 175 }] },
+          { name: "بابا علي حلو", desc: "كاستر - موز - قشطة - عسل - سكر - لبن - سمنة - كيري - شيكولاتة - مكسرات", available: true, variants: [{ label: "فطيرة", price: 215 }] }
         ]
       },
       {
         id: "pizza",
         title: "البيتزا",
-        bannerImg: IMAGES.pizza,
-        defaultImg: IMAGES.pizza,
+        imgKey: "pizza",
         items: [
-          { name: "مارجريتا", variants: [{ label: "وسط", price: 105 }, { label: "كبير", price: 145 }] },
-          { name: "مشروم", variants: [{ label: "وسط", price: 130 }, { label: "كبير", price: 180 }] },
-          { name: "سدق", variants: [{ label: "وسط", price: 140 }, { label: "كبير", price: 190 }] },
-          { name: "لحم مفروم", variants: [{ label: "وسط", price: 140 }, { label: "كبير", price: 190 }] },
-          { name: "بسطرمة", variants: [{ label: "وسط", price: 155 }, { label: "كبير", price: 215 }] },
-          { name: "مشكل لحوم", desc: "سدق - بسطرمة - لحم مفروم", variants: [{ label: "وسط", price: 175 }, { label: "كبير", price: 225 }] },
-          { name: "مشكل جبن", desc: "موتزاريلا - رومي - كيري - لافاشكيري - شيدر", variants: [{ label: "وسط", price: 150 }, { label: "كبير", price: 210 }] },
-          { name: "سوسيس", variants: [{ label: "وسط", price: 115 }, { label: "كبير", price: 170 }] },
-          { name: "سلامي", variants: [{ label: "وسط", price: 140 }, { label: "كبير", price: 190 }] },
-          { name: "سوبر سوبريم", desc: "سلامي - بيف - مشروم", variants: [{ label: "وسط", price: 155 }, { label: "كبير", price: 200 }] },
-          { name: "دجاج", variants: [{ label: "وسط", price: 155 }, { label: "كبير", price: 200 }] },
-          { name: "دجاج كرسبي", variants: [{ label: "وسط", price: 155 }, { label: "كبير", price: 200 }] },
-          { name: "مشكل دجاج", desc: "شرائح بانيه - شيش - شاورما", variants: [{ label: "وسط", price: 170 }] },
-          { name: "تونة", variants: [{ label: "وسط", price: 190 }] },
-          { name: "جمبري", variants: [{ label: "وسط", price: 255 }, { label: "كبير", price: 300 }] },
-          { name: "ستافت كراست (حشو الأطراف)", variants: [{ label: "إضافة", price: 60 }] }
+          { name: "مارجريتا", available: true, variants: [{ label: "وسط", price: 105 }, { label: "كبير", price: 145 }] },
+          { name: "مشروم", available: true, variants: [{ label: "وسط", price: 130 }, { label: "كبير", price: 180 }] },
+          { name: "سدق", available: true, variants: [{ label: "وسط", price: 140 }, { label: "كبير", price: 190 }] },
+          { name: "لحم مفروم", available: true, variants: [{ label: "وسط", price: 140 }, { label: "كبير", price: 190 }] },
+          { name: "بسطرمة", available: true, variants: [{ label: "وسط", price: 155 }, { label: "كبير", price: 215 }] },
+          { name: "مشكل لحوم", desc: "سدق - بسطرمة - لحم مفروم", available: true, variants: [{ label: "وسط", price: 175 }, { label: "كبير", price: 225 }] },
+          { name: "مشكل جبن", desc: "موتزاريلا - رومي - كيري - لافاشكيري - شيدر", available: true, variants: [{ label: "وسط", price: 150 }, { label: "كبير", price: 210 }] },
+          { name: "سوسيس", available: true, variants: [{ label: "وسط", price: 115 }, { label: "كبير", price: 170 }] },
+          { name: "سلامي", available: true, variants: [{ label: "وسط", price: 140 }, { label: "كبير", price: 190 }] },
+          { name: "سوبر سوبريم", desc: "سلامي - بيف - مشروم", available: true, variants: [{ label: "وسط", price: 155 }, { label: "كبير", price: 200 }] },
+          { name: "دجاج", available: true, variants: [{ label: "وسط", price: 155 }, { label: "كبير", price: 200 }] },
+          { name: "دجاج كرسبي", available: true, variants: [{ label: "وسط", price: 155 }, { label: "كبير", price: 200 }] },
+          { name: "مشكل دجاج", desc: "شرائح بانيه - شيش - شاورما", available: true, variants: [{ label: "وسط", price: 170 }] },
+          { name: "تونة", available: true, variants: [{ label: "وسط", price: 190 }] },
+          { name: "جمبري", available: true, variants: [{ label: "وسط", price: 255 }, { label: "كبير", price: 300 }] },
+          { name: "ستافت كراست (حشو الأطراف)", available: true, variants: [{ label: "إضافة", price: 60 }] }
         ]
       },
       {
         id: "pasta",
         title: "المكرونات",
-        bannerImg: IMAGES.pasta,
-        defaultImg: IMAGES.pasta,
+        imgKey: "pasta",
         items: [
-          { name: "مكرونة خضار", variants: [{ label: "وسط", price: 60 }, { label: "كبير", price: 80 }] },
-          { name: "مكرونة مشروم", variants: [{ label: "وسط", price: 75 }, { label: "كبير", price: 100 }] },
-          { name: "مكرونة سجق", variants: [{ label: "وسط", price: 85 }, { label: "كبير", price: 110 }] },
-          { name: "مكرونة مفروم", variants: [{ label: "وسط", price: 85 }, { label: "كبير", price: 110 }] },
-          { name: "مكرونة بسطرمة", variants: [{ label: "وسط", price: 100 }, { label: "كبير", price: 130 }] },
-          { name: "مكرونة مشكل لحوم", desc: "سدق - بسطرمة - لحم مفروم", variants: [{ label: "كبير", price: 135 }] },
-          { name: "مكرونة مشكل جبن", desc: "موتزاريلا - رومي - كيري - لافاشكيري - شيدر", variants: [{ label: "وسط", price: 100 }, { label: "كبير", price: 130 }] },
-          { name: "مكرونة سوسيس", variants: [{ label: "وسط", price: 75 }, { label: "كبير", price: 100 }] },
-          { name: "مكرونة دجاج", variants: [{ label: "وسط", price: 100 }, { label: "كبير", price: 130 }] },
-          { name: "نجرسكو", desc: "دجاج - مشروم", variants: [{ label: "وسط", price: 105 }, { label: "كبير", price: 140 }] },
-          { name: "مكرونة دجاج كرسبي", variants: [{ label: "وسط", price: 105 }, { label: "كبير", price: 140 }] },
-          { name: "مكرونة جمبري", variants: [{ label: "وسط", price: 135 }, { label: "كبير", price: 185 }] }
+          { name: "مكرونة خضار", available: true, variants: [{ label: "وسط", price: 60 }, { label: "كبير", price: 80 }] },
+          { name: "مكرونة مشروم", available: true, variants: [{ label: "وسط", price: 75 }, { label: "كبير", price: 100 }] },
+          { name: "مكرونة سجق", available: true, variants: [{ label: "وسط", price: 85 }, { label: "كبير", price: 110 }] },
+          { name: "مكرونة مفروم", available: true, variants: [{ label: "وسط", price: 85 }, { label: "كبير", price: 110 }] },
+          { name: "مكرونة بسطرمة", available: true, variants: [{ label: "وسط", price: 100 }, { label: "كبير", price: 130 }] },
+          { name: "مكرونة مشكل لحوم", desc: "سدق - بسطرمة - لحم مفروم", available: true, variants: [{ label: "كبير", price: 135 }] },
+          { name: "مكرونة مشكل جبن", desc: "موتزاريلا - رومي - كيري - لافاشكيري - شيدر", available: true, variants: [{ label: "وسط", price: 100 }, { label: "كبير", price: 130 }] },
+          { name: "مكرونة سوسيس", available: true, variants: [{ label: "وسط", price: 75 }, { label: "كبير", price: 100 }] },
+          { name: "مكرونة دجاج", available: true, variants: [{ label: "وسط", price: 100 }, { label: "كبير", price: 130 }] },
+          { name: "نجرسكو", desc: "دجاج - مشروم", available: true, variants: [{ label: "وسط", price: 105 }, { label: "كبير", price: 140 }] },
+          { name: "مكرونة دجاج كرسبي", available: true, variants: [{ label: "وسط", price: 105 }, { label: "كبير", price: 140 }] },
+          { name: "مكرونة جمبري", available: true, variants: [{ label: "وسط", price: 135 }, { label: "كبير", price: 185 }] }
         ]
       },
       {
         id: "crepe",
         title: "كريب حادق وحلو",
-        bannerImg: IMAGES.crepeSalty,
-        defaultImg: IMAGES.crepeSalty,
+        imgKey: "crepeSalty",
         items: [
-          { name: "كريب بطاطس", variants: [{ label: "حادق", price: 90 }] },
-          { name: "كريب موتزاريلا", variants: [{ label: "حادق", price: 100 }] },
-          { name: "كريب مشكل جبن", desc: "موتزاريلا - رومي - كيري - لافاشكيري - شيدر", variants: [{ label: "حادق", price: 115 }] },
-          { name: "كريب سجق", variants: [{ label: "حادق", price: 115 }] },
-          { name: "كريب بسطرمة", variants: [{ label: "حادق", price: 120 }] },
-          { name: "كريب مشكل لحوم", desc: "سدق - بسطرمة - لحم مفروم", variants: [{ label: "حادق", price: 140 }] },
-          { name: "كريب برجر لحم / فراخ", variants: [{ label: "لحم", price: 110 }, { label: "فراخ", price: 110 }] },
-          { name: "كريب سوسيس", variants: [{ label: "حادق", price: 105 }] },
-          { name: "كريب ستريس بارد / زنجر", variants: [{ label: "بارد", price: 130 }, { label: "زنجر حار", price: 130 }] },
-          { name: "كريب فراخ بانيه", variants: [{ label: "حادق", price: 130 }] },
-          { name: "كريب شيش طاووق", variants: [{ label: "حادق", price: 130 }] },
-          { name: "كريب شاورما فراخ", variants: [{ label: "حادق", price: 130 }] },
-          { name: "كريب ميكس تشيكن", desc: "شرائح بانيه - شيش - شاورما", variants: [{ label: "حادق", price: 140 }] },
-          { name: "كريب جمبري مقلي", variants: [{ label: "حادق", price: 155 }] },
-          { name: "كريب شيكولاتة (حلو)", img: IMAGES.crepeSweet, variants: [{ label: "حلو", price: 55 }] },
-          { name: "كريب شيكولاتة بندق (حلو)", img: IMAGES.crepeSweet, variants: [{ label: "حلو", price: 80 }] }
+          { name: "كريب بطاطس", available: true, variants: [{ label: "حادق", price: 90 }] },
+          { name: "كريب موتزاريلا", available: true, variants: [{ label: "حادق", price: 100 }] },
+          { name: "كريب مشكل جبن", desc: "موتزاريلا - رومي - كيري - لافاشكيري - شيدر", available: true, variants: [{ label: "حادق", price: 115 }] },
+          { name: "كريب سجق", available: true, variants: [{ label: "حادق", price: 115 }] },
+          { name: "كريب بسطرمة", available: true, variants: [{ label: "حادق", price: 120 }] },
+          { name: "كريب مشكل لحوم", desc: "سدق - بسطرمة - لحم مفروم", available: true, variants: [{ label: "حادق", price: 140 }] },
+          { name: "كريب برجر لحم / فراخ", available: true, variants: [{ label: "لحم", price: 110 }, { label: "فراخ", price: 110 }] },
+          { name: "كريب سوسيس", available: true, variants: [{ label: "حادق", price: 105 }] },
+          { name: "كريب ستريس بارد / زنجر", available: true, variants: [{ label: "بارد", price: 130 }, { label: "زنجر حار", price: 130 }] },
+          { name: "كريب فراخ بانيه", available: true, variants: [{ label: "حادق", price: 130 }] },
+          { name: "كريب شيش طاووق", available: true, variants: [{ label: "حادق", price: 130 }] },
+          { name: "كريب شاورما فراخ", available: true, variants: [{ label: "حادق", price: 130 }] },
+          { name: "كريب ميكس تشيكن", desc: "شرائح بانيه - شيش - شاورما", available: true, variants: [{ label: "حادق", price: 140 }] },
+          { name: "كريب جمبري مقلي", available: true, variants: [{ label: "حادق", price: 155 }] },
+          { name: "كريب شيكولاتة (حلو)", imgKey: "crepeSweet", available: true, variants: [{ label: "حلو", price: 55 }] },
+          { name: "كريب شيكولاتة بندق (حلو)", imgKey: "crepeSweet", available: true, variants: [{ label: "حلو", price: 80 }] }
         ]
       },
       {
         id: "feteer_witch",
         title: "فطير ويتش",
-        bannerImg: IMAGES.feteerSalty,
-        defaultImg: IMAGES.feteerSalty,
+        imgKey: "feteerSalty",
         items: [
-          { name: "فطير ويتش موتزاريلا", variants: [{ label: "سندوتش", price: 80 }] },
-          { name: "فطير ويتش بطاطس", variants: [{ label: "سندوتش", price: 80 }] },
-          { name: "فطير ويتش سوسيس", variants: [{ label: "سندوتش", price: 85 }] },
-          { name: "فطير ويتش سجق", variants: [{ label: "سندوتش", price: 105 }] },
-          { name: "فطير ويتش لحم مفروم", variants: [{ label: "سندوتش", price: 105 }] },
-          { name: "فطير ويتش بسطرمة", variants: [{ label: "سندوتش", price: 120 }] },
-          { name: "فطير ويتش فراخ", variants: [{ label: "سندوتش", price: 110 }] },
-          { name: "فطير ويتش مشكل لحوم", desc: "سجق - بسطرمة - لحم مفروم", variants: [{ label: "سندوتش", price: 130 }] },
-          { name: "فطير ويتش مشكل جبن", desc: "موتزاريلا - رومي - كيري - لافاشكيري - شيدر", variants: [{ label: "سندوتش", price: 120 }] },
-          { name: "فطير ويتش ستريس بارد / حار", variants: [{ label: "بارد", price: 110 }, { label: "حار", price: 110 }] }
+          { name: "فطير ويتش موتزاريلا", available: true, variants: [{ label: "سندوتش", price: 80 }] },
+          { name: "فطير ويتش بطاطس", available: true, variants: [{ label: "سندوتش", price: 80 }] },
+          { name: "فطير ويتش سوسيس", available: true, variants: [{ label: "سندوتش", price: 85 }] },
+          { name: "فطير ويتش سجق", available: true, variants: [{ label: "سندوتش", price: 105 }] },
+          { name: "فطير ويتش لحم مفروم", available: true, variants: [{ label: "سندوتش", price: 105 }] },
+          { name: "فطير ويتش بسطرمة", available: true, variants: [{ label: "سندوتش", price: 120 }] },
+          { name: "فطير ويتش فراخ", available: true, variants: [{ label: "سندوتش", price: 110 }] },
+          { name: "فطير ويتش مشكل لحوم", desc: "سجق - بسطرمة - لحم مفروم", available: true, variants: [{ label: "سندوتش", price: 130 }] },
+          { name: "فطير ويتش مشكل جبن", desc: "موتزاريلا - رومي - كيري - لافاشكيري - شيدر", available: true, variants: [{ label: "سندوتش", price: 120 }] },
+          { name: "فطير ويتش ستريس بارد / حار", available: true, variants: [{ label: "بارد", price: 110 }, { label: "حار", price: 110 }] }
         ]
       },
       {
         id: "sandwiches",
         title: "السندوتشات (سوري / بيتي بان)",
-        bannerImg: IMAGES.sandwich,
-        defaultImg: IMAGES.sandwich,
+        imgKey: "sandwich",
         items: [
-          { name: "بطاطس مايونيز", variants: [{ label: "سوري", price: 45 }, { label: "بيتي بان", price: 45 }] },
-          { name: "بطاطس موتزاريلا", variants: [{ label: "سوري", price: 60 }, { label: "بيتي بان", price: 60 }] },
-          { name: "شيدر مقلية", variants: [{ label: "سوري", price: 50 }, { label: "بيتي بان", price: 50 }] },
-          { name: "بيض أومليت كيزر", variants: [{ label: "كيزر", price: 35 }] },
-          { name: "برجر لحم / فراخ", variants: [{ label: "لحم", price: 40 }, { label: "فراخ", price: 40 }] },
-          { name: "سجق جريل", variants: [{ label: "سوري", price: 60 }, { label: "بيتي بان", price: 65 }] },
-          { name: "سجق إسكندراني", variants: [{ label: "سوري", price: 60 }, { label: "بيتي بان", price: 65 }] },
-          { name: "سجق ميكسيكانو حار", variants: [{ label: "سوري", price: 70 }, { label: "بيتي بان", price: 75 }] },
-          { name: "كفتة مشوية", variants: [{ label: "سوري", price: 65 }, { label: "بيتي بان", price: 75 }] },
-          { name: "سوسيس", variants: [{ label: "سوري", price: 60 }, { label: "بيتي بان", price: 65 }] },
-          { name: "بانيه", variants: [{ label: "سوري", price: 75 }, { label: "بيتي بان", price: 80 }] },
-          { name: "شيش طاووق", variants: [{ label: "سوري", price: 75 }, { label: "بيتي بان", price: 80 }] },
-          { name: "شاورما فراخ", variants: [{ label: "سوري", price: 75 }, { label: "بيتي بان", price: 80 }] },
-          { name: "ستريس بارد / حار", variants: [{ label: "سوري", price: 75 }, { label: "بيتي بان", price: 80 }] },
-          { name: "جمبري مقلي", variants: [{ label: "سوري", price: 105 }, { label: "بيتي بان", price: 110 }] }
+          { name: "بطاطس مايونيز", available: true, variants: [{ label: "سوري", price: 45 }, { label: "بيتي بان", price: 45 }] },
+          { name: "بطاطس موتزاريلا", available: true, variants: [{ label: "سوري", price: 60 }, { label: "بيتي بان", price: 60 }] },
+          { name: "شيدر مقلية", available: true, variants: [{ label: "سوري", price: 50 }, { label: "بيتي بان", price: 50 }] },
+          { name: "بيض أومليت كيزر", available: true, variants: [{ label: "كيزر", price: 35 }] },
+          { name: "برجر لحم / فراخ", available: true, variants: [{ label: "لحم", price: 40 }, { label: "فراخ", price: 40 }] },
+          { name: "سجق جريل", available: true, variants: [{ label: "سوري", price: 60 }, { label: "بيتي بان", price: 65 }] },
+          { name: "سجق إسكندراني", available: true, variants: [{ label: "سوري", price: 60 }, { label: "بيتي بان", price: 65 }] },
+          { name: "سجق ميكسيكانو حار", available: true, variants: [{ label: "سوري", price: 70 }, { label: "بيتي بان", price: 75 }] },
+          { name: "كفتة مشوية", available: true, variants: [{ label: "سوري", price: 65 }, { label: "بيتي بان", price: 75 }] },
+          { name: "سوسيس", available: true, variants: [{ label: "سوري", price: 60 }, { label: "بيتي بان", price: 65 }] },
+          { name: "بانيه", available: true, variants: [{ label: "سوري", price: 75 }, { label: "بيتي بان", price: 80 }] },
+          { name: "شيش طاووق", available: true, variants: [{ label: "سوري", price: 75 }, { label: "بيتي بان", price: 80 }] },
+          { name: "شاورما فراخ", available: true, variants: [{ label: "سوري", price: 75 }, { label: "بيتي بان", price: 80 }] },
+          { name: "ستريس بارد / حار", available: true, variants: [{ label: "سوري", price: 75 }, { label: "بيتي بان", price: 80 }] },
+          { name: "جمبري مقلي", available: true, variants: [{ label: "سوري", price: 105 }, { label: "بيتي بان", price: 110 }] }
         ]
       },
       {
         id: "broasted_chicken",
         title: "البروستد والتشيكن والفتة",
-        bannerImg: IMAGES.broasted,
-        defaultImg: IMAGES.broasted,
+        imgKey: "broasted",
         items: [
-          { name: "سناك بروستد", desc: "2 ق بروستد + ثومية + خبز + بطاطس", variants: [{ label: "وجبة", price: 135 }] },
-          { name: "دبل بروستد", desc: "4 ق بروستد + بطاطس + ثومية أو كولسلو + 2 خبز", variants: [{ label: "وجبة", price: 230 }] },
-          { name: "سرفيت بروستد", desc: "8 ق بروستد + بطاطس فاميلي + ثومية + كولسلو + 4 خبز", variants: [{ label: "وجبة", price: 425 }] },
-          { name: "سوبر فاميلي بروستد", desc: "12 ق بروستد + بطاطس فاميلي + ثومية + كولسلو + 6 خبز", variants: [{ label: "وجبة", price: 575 }] },
-          { name: "سناك استربس", desc: "3 ق استربس + بطاطس + كاتشب + ثومية + 1 خبز", variants: [{ label: "وجبة", price: 135 }] },
-          { name: "دينر استربس", desc: "5 ق استربس + بطاطس + كولسلو + ثومية + 2 خبز", variants: [{ label: "وجبة", price: 175 }] },
-          { name: "فتة كريسبي", desc: "أرز - عيش محمص - استربس (رانش أو باربيكيو)", variants: [{ label: "رانش", price: 125 }, { label: "باربيكيو", price: 125 }] },
-          { name: "تشيكن رانش", desc: "عيش بريوش - صدور فراخ - كابوتشي - خيار مخلل - صوص رانش", img: IMAGES.sandwich, variants: [{ label: "سندوتش", price: 100 }] },
-          { name: "تشيكن راب", desc: "عيش تورتيلا - 2 قطعة استربس + كابوتشي + صوص شيدر", img: IMAGES.sandwich, variants: [{ label: "سندوتش", price: 95 }] },
-          { name: "تشيكن باربيكيو", desc: "عيش بريوش - صدور فراخ - كابوتشي - خيار مخلل - صوص باربيكيو", img: IMAGES.sandwich, variants: [{ label: "سندوتش", price: 100 }] },
-          { name: "تشيكن تشيزي فرايز", desc: "بوم فريت - استربس - صوص شيدر", img: IMAGES.sides, variants: [{ label: "وسط", price: 75 }, { label: "كبير", price: 110 }] },
-          { name: "ريزو", variants: [{ label: "طبق", price: 75 }] },
-          { name: "تشيكن وينجز 6 قطع", variants: [{ label: "صوص باربيكيو", price: 75 }, { label: "صوص بافلو", price: 85 }] }
+          { name: "سناك بروستد", desc: "2 ق بروستد + ثومية + خبز + بطاطس", available: true, variants: [{ label: "وجبة", price: 135 }] },
+          { name: "دبل بروستد", desc: "4 ق بروستد + بطاطس + ثومية أو كولسلو + 2 خبز", available: true, variants: [{ label: "وجبة", price: 230 }] },
+          { name: "سرفيت بروستد", desc: "8 ق بروستد + بطاطس فاميلي + ثومية + كولسلو + 4 خبز", available: true, variants: [{ label: "وجبة", price: 425 }] },
+          { name: "سوبر فاميلي بروستد", desc: "12 ق بروستد + بطاطس فاميلي + ثومية + كولسلو + 6 خبز", available: true, variants: [{ label: "وجبة", price: 575 }] },
+          { name: "سناك استربس", desc: "3 ق استربس + بطاطس + كاتشب + ثومية + 1 خبز", available: true, variants: [{ label: "وجبة", price: 135 }] },
+          { name: "دينر استربس", desc: "5 ق استربس + بطاطس + كولسلو + ثومية + 2 خبز", available: true, variants: [{ label: "وجبة", price: 175 }] },
+          { name: "فتة كريسبي", desc: "أرز - عيش محمص - استربس (رانش أو باربيكيو)", available: true, variants: [{ label: "رانش", price: 125 }, { label: "باربيكيو", price: 125 }] },
+          { name: "تشيكن رانش", desc: "عيش بريوش - صدور فراخ - كابوتشي - خيار مخلل - صوص رانش", imgKey: "sandwich", available: true, variants: [{ label: "سندوتش", price: 100 }] },
+          { name: "تشيكن راب", desc: "عيش تورتيلا - 2 قطعة استربس + كابوتشي + صوص شيدر", imgKey: "sandwich", available: true, variants: [{ label: "سندوتش", price: 95 }] },
+          { name: "تشيكن باربيكيو", desc: "عيش بريوش - صدور فراخ - كابوتشي - خيار مخلل - صوص باربيكيو", imgKey: "sandwich", available: true, variants: [{ label: "سندوتش", price: 100 }] },
+          { name: "تشيكن تشيزي فرايز", desc: "بوم فريت - استربس - صوص شيدر", imgKey: "sides", available: true, variants: [{ label: "وسط", price: 75 }, { label: "كبير", price: 110 }] },
+          { name: "ريزو", available: true, variants: [{ label: "طبق", price: 75 }] },
+          { name: "تشيكن وينجز 6 قطع", available: true, variants: [{ label: "صوص باربيكيو", price: 75 }, { label: "صوص بافلو", price: 85 }] }
         ]
       },
       {
         id: "sides_addons",
         title: "المقبلات والسلطات والإضافات والمشروبات",
-        bannerImg: IMAGES.sides,
-        defaultImg: IMAGES.sides,
+        imgKey: "sides",
         items: [
-          { name: "باكيت بطاطس", variants: [{ label: "باكيت", price: 40 }] },
-          { name: "بطاطس (مقبلات)", variants: [{ label: "طبق", price: 35 }] },
-          { name: "بطاطس بصوص", desc: "جبنة - رانش - سويت تشيلي", variants: [{ label: "طبق", price: 50 }] },
-          { name: "بوب كورن", desc: "8 قطع - صوص هاني ماسترد", img: IMAGES.broasted, variants: [{ label: "طبق", price: 90 }] },
-          { name: "موتزاريلا ستيك", desc: "3 قطع", variants: [{ label: "طبق", price: 75 }] },
-          { name: "مخلل / طماطم متبلة", variants: [{ label: "طبق", price: 15 }] },
-          { name: "طحينة / سلطة خضراء / كول سلو", variants: [{ label: "طحينة", price: 15 }, { label: "خضراء", price: 15 }, { label: "كول سلو", price: 15 }] },
-          { name: "إضافة أرز بسمتي (مع وجبات البروستد)", variants: [{ label: "إضافة", price: 30 }] },
-          { name: "إضافات البروستد", variants: [{ label: "قطعة بروستد", price: 50 }, { label: "قطعة استربس", price: 35 }, { label: "أرز", price: 35 }] },
-          { name: "صوصات وإضافات جانبية", variants: [{ label: "ثومية / كايزر", price: 5 }, { label: "كول سلو", price: 10 }, { label: "باربيكيو / شيدر", price: 20 }, { label: "سويت تشيلي / رانش", price: 25 }] },
-          { name: "إضافات البيتزا والفطير", img: IMAGES.pizza, variants: [{ label: "موتزاريلا", price: 30 }, { label: "كيري", price: 40 }, { label: "مشروم", price: 25 }, { label: "لحوم", price: 40 }, { label: "جمبري", price: 60 }, { label: "وش بيتزا", price: 40 }] },
-          { name: "إضافات الفطير الحلو", img: IMAGES.feteerSweet, variants: [{ label: "عسل / فواكه (موز)", price: 20 }, { label: "قشطة - مكسرات", price: 40 }, { label: "شيكولاتة", price: 25 }] },
-          { name: "المشروبات", img: IMAGES.drinks, variants: [{ label: "كانز", price: 20 }, { label: "مياه غازية 1 لتر", price: 35 }] }
+          { name: "باكيت بطاطس", available: true, variants: [{ label: "باكيت", price: 40 }] },
+          { name: "بطاطس (مقبلات)", available: true, variants: [{ label: "طبق", price: 35 }] },
+          { name: "بطاطس بصوص", desc: "جبنة - رانش - سويت تشيلي", available: true, variants: [{ label: "طبق", price: 50 }] },
+          { name: "بوب كورن", desc: "8 قطع - صوص هاني ماسترد", imgKey: "broasted", available: true, variants: [{ label: "طبق", price: 90 }] },
+          { name: "موتزاريلا ستيك", desc: "3 قطع", available: true, variants: [{ label: "طبق", price: 75 }] },
+          { name: "مخلل / طماطم متبلة", available: true, variants: [{ label: "طبق", price: 15 }] },
+          { name: "طحينة / سلطة خضراء / كول سلو", available: true, variants: [{ label: "طحينة", price: 15 }, { label: "خضراء", price: 15 }, { label: "كول سلو", price: 15 }] },
+          { name: "إضافة أرز بسمتي (مع وجبات البروستد)", available: true, variants: [{ label: "إضافة", price: 30 }] },
+          { name: "إضافات البروستد", available: true, variants: [{ label: "قطعة بروستد", price: 50 }, { label: "قطعة استربس", price: 35 }, { label: "أرز", price: 35 }] },
+          { name: "صوصات وإضافات جانبية", available: true, variants: [{ label: "ثومية / كايزر", price: 5 }, { label: "كول سلو", price: 10 }, { label: "باربيكيو / شيدر", price: 20 }, { label: "سويت تشيلي / رانش", price: 25 }] },
+          { name: "إضافات البيتزا والفطير", imgKey: "pizza", available: true, variants: [{ label: "موتزاريلا", price: 30 }, { label: "كيري", price: 40 }, { label: "مشروم", price: 25 }, { label: "لحوم", price: 40 }, { label: "جمبري", price: 60 }, { label: "وش بيتزا", price: 40 }] },
+          { name: "إضافات الفطير الحلو", imgKey: "feteerSweet", available: true, variants: [{ label: "عسل / فواكه (موز)", price: 20 }, { label: "قشطة - مكسرات", price: 40 }, { label: "شيكولاتة", price: 25 }] },
+          { name: "المشروبات", imgKey: "drinks", available: true, variants: [{ label: "كانز", price: 20 }, { label: "مياه غازية 1 لتر", price: 35 }] }
         ]
       }
     ];
 
+    let menuData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(JSON.stringify(DEFAULT_MENU_DATA));
     let activeCategory = "all";
     let cart = [];
 
+    /* وظائف لوحة التحكم (الداش بورد) */
+    function openDashboard() {
+      const panel = document.getElementById("dashboardPanel");
+      if (panel.classList.contains("open")) {
+        panel.classList.remove("open");
+        return;
+      }
+      const pin = prompt("أدخل كلمة مرور الإدارة:");
+      if (pin === ADMIN_PIN) {
+        panel.classList.add("open");
+        renderDashboard();
+      } else if (pin !== null) {
+        alert("كلمة المرور غير صحيحة!");
+      }
+    }
+
+    function closeDashboard() {
+      document.getElementById("dashboardPanel").classList.remove("open");
+    }
+
+    function switchDashTab(tab) {
+      document.getElementById("tabBtnPrices").classList.toggle("active", tab === "prices");
+      document.getElementById("tabBtnImages").classList.toggle("active", tab === "images");
+      document.getElementById("dashPricesView").style.display = tab === "prices" ? "block" : "none";
+      document.getElementById("dashImagesView").style.display = tab === "images" ? "block" : "none";
+    }
+
+    function renderDashboard() {
+      const pricesContainer = document.getElementById("dashPricesView");
+      pricesContainer.innerHTML = menuData.map((cat, cIdx) => `
+        <div class="dash-section">
+          <h4 style="color: var(--gold-light); margin-bottom: 8px;">${cat.title}</h4>
+          ${cat.items.map((item, iIdx) => `
+            <div class="dash-item-row">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <input class="dash-input" value="${item.name}" onchange="menuData[${cIdx}].items[${iIdx}].name = this.value; renderMenu();">
+                <label style="white-space:nowrap; font-size:0.82rem; color:${item.available !== false ? '#2ecc71' : '#e74c3c'};">
+                  <input type="checkbox" ${item.available !== false ? 'checked' : ''} onchange="menuData[${cIdx}].items[${iIdx}].available = this.checked; renderMenu(); renderDashboard();">
+                  ${item.available !== false ? 'متاح' : 'مخفي'}
+                </label>
+              </div>
+              <div class="dash-price-grid">
+                ${item.variants.map((v, vIdx) => `
+                  <div class="dash-variant-box">
+                    <span>${v.label}:</span>
+                    <input type="number" value="${v.price}" onchange="menuData[${cIdx}].items[${iIdx}].variants[${vIdx}].price = Number(this.value); renderMenu();">
+                    <span>ج</span>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `).join("");
+
+      const imgLabels = {
+        feteerMeshaltet: "الفطير المشلتت",
+        feteerSalty: "الفطير الحادق وفطير ويتش",
+        feteerSweet: "الفطير الحلو",
+        pizza: "البيتزا",
+        pasta: "المكرونات",
+        crepeSalty: "الكريب الحادق",
+        crepeSweet: "الكريب الحلو",
+        sandwich: "السندوتشات",
+        broasted: "البروستد والتشيكن",
+        sides: "المقبلات والسلطات",
+        drinks: "المشروبات"
+      };
+
+      const imagesContainer = document.getElementById("dashImagesView");
+      imagesContainer.innerHTML = `<div class="dash-section">` + Object.keys(IMAGES).map(key => `
+        <div class="dash-item-row">
+          <label style="display:block; color:var(--gold-light); font-size:0.85rem; margin-bottom:4px;">صورة ${imgLabels[key] || key}:</label>
+          <input class="dash-input" dir="ltr" value="${IMAGES[key]}" onchange="IMAGES['${key}'] = this.value; renderMenu();">
+        </div>
+      `).join("") + `</div>`;
+    }
+
+    function saveDashboardChanges() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(menuData));
+      localStorage.setItem(STORAGE_KEY + "_images", JSON.stringify(IMAGES));
+      renderMenu();
+      alert("✅ تم حفظ التعديلات على جهازك بنجاح!\nلنشرها لجميع العملاء على GitHub، اضغط زر (نسخ بيانات التعديل لـ GitHub).");
+    }
+
+    function copyUpdatedDataForGitHub() {
+      const codeSnippet = `let IMAGES = ${JSON.stringify(IMAGES, null, 2)};\n\nconst DEFAULT_MENU_DATA = ${JSON.stringify(menuData, null, 2)};`;
+      navigator.clipboard.writeText(codeSnippet).then(() => {
+        alert("📋 تم نسخ كود الصور والأسعار المحدّث!\nافتح index.html في GitHub واستبدل جزء DEFAULT_IMAGES و DEFAULT_MENU_DATA به.");
+      });
+    }
+
+    function resetDashboardData() {
+      if (confirm("هل تريد استعادة الأسعار والصور الأصلية؟")) {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(STORAGE_KEY + "_images");
+        IMAGES = { ...DEFAULT_IMAGES };
+        menuData = JSON.parse(JSON.stringify(DEFAULT_MENU_DATA));
+        renderDashboard();
+        renderMenu();
+      }
+    }
+
+    /* وظائف المنيو والسلة */
     function renderTabs() {
       const tabsContainer = document.getElementById("categoryTabs");
       let html = `<button class="tab-btn ${activeCategory === 'all' ? 'active' : ''}" onclick="setCategory('all')">الكل</button>`;
@@ -757,21 +1033,24 @@
         if (activeCategory !== "all" && activeCategory !== cat.id) return;
 
         const filteredItems = cat.items.filter(item =>
-          item.name.toLowerCase().includes(query) ||
-          (item.desc && item.desc.toLowerCase().includes(query))
+          item.available !== false &&
+          (item.name.toLowerCase().includes(query) ||
+          (item.desc && item.desc.toLowerCase().includes(query)))
         );
 
         if (filteredItems.length === 0) return;
 
+        const bannerImg = IMAGES[cat.imgKey] || "";
+
         html += `<div class="category-section">
           <div class="category-banner">
-            <img src="${cat.bannerImg}" alt="${cat.title}" onerror="this.style.display='none'">
+            <img src="${bannerImg}" alt="${cat.title}" onerror="this.style.display='none'">
             <div class="category-title">${cat.title}</div>
           </div>
           <div class="items-grid">`;
 
         filteredItems.forEach(item => {
-          const itemImg = item.img || cat.defaultImg;
+          const itemImg = IMAGES[item.imgKey || cat.imgKey] || "";
           html += `<div class="item-card">
             <div class="item-top">
               <img class="item-thumb" src="${itemImg}" alt="${item.name}" onerror="this.style.display='none'">
